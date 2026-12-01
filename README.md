@@ -8,4 +8,4 @@ Plain static site, no build step: `index.html`, `styles.css`, `main.js`, `assets
 - **Live:** GitHub Pages from `main` (root).
 - **Moving to Firebase Hosting later:** set `"public": "."` in `firebase.json` and `firebase deploy --only hosting`.
 
-Things to confirm before sharing widely: prices (from the Dutch-market research), contact email (`info@lumia-labs.com`), and the Dadá / LOLAS case-study wording.
+Things to confirm before sharing widely: prices (from the Dutch-market research), booking link in `assets/contact.js`, and the Dadá / LOLAS case-study wording.
