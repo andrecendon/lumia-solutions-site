@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumia · AI in practice</title>
+<meta name="description" content="Lumia helps companies put AI to work: briefing, training, implementation and support. Utrecht.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E0B09;--paper:#F3EEE7;--muted:#9B918A;--hot:#FF6B00;--g:clamp(20px,3vw,48px);
+  --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif;
+  --lc-bg:#F3EEE7;--lc-fg:#0E0B09;--lc-r:2px;--lc-font:"Inter",sans-serif;--lc-hw:400}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.02em}
+.cap{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px var(--g);transition:background .4s}
+header.solid{background:rgba(14,11,9,.85);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:10px;font:500 15px var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.brand img{width:22px;height:22px}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:13px 22px;border-radius:99px;background:var(--paper);color:var(--ink);font-size:13px;font-weight:500;letter-spacing:.02em;transition:background .3s,color .3s}
+.pill:hover{background:var(--hot);color:#fff}
+.pill.ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px rgba(243,238,231,.4)}
+.pill.ghost:hover{background:var(--paper);color:var(--ink)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:grid;align-items:end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 24s ease-out forwards;transform-origin:60% 40%}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,11,9,.35) 0%,rgba(14,11,9,0) 30%,rgba(14,11,9,.15) 55%,rgba(14,11,9,.88) 100%)}
+.hero-c{position:relative;z-index:1;padding:0 var(--g) clamp(40px,7vh,80px);display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.hero h1{margin:0;font-size:clamp(64px,11vw,190px);line-height:.88}
+.hero h1 i{font-style:italic;color:#FFB07A}
+.scroll{position:absolute;left:50%;bottom:22px;z-index:1;width:1px;height:46px;background:rgba(243,238,231,.25);overflow:hidden}
+.scroll::after{content:"";position:absolute;inset:0;background:var(--paper);animation:drop 2.2s infinite}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+
+/* statement */
+.statement{padding:clamp(100px,16vw,220px) var(--g);max-width:1200px}
+.statement p{margin:0;font-size:clamp(30px,4.2vw,62px);line-height:1.12}
+.statement p span{color:var(--muted)}
+
+/* chapters */
+.chapters{display:grid;grid-template-columns:1fr 1fr}
+.sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.sticky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s,transform 6s;transform:scale(1.06)}
+.sticky img.on{opacity:1;transform:scale(1)}
+.chap{min-height:100svh;display:grid;align-content:center;padding:0 clamp(28px,6vw,110px)}
+.chap .n{color:var(--hot);margin-bottom:22px}
+.chap h3{margin:0 0 18px;font-size:clamp(54px,7vw,120px);line-height:.9}
+.chap p{margin:0;max-width:30ch;color:#CFC6BE;font-size:18px}
+
+/* film */
+.film{display:grid;justify-items:center;text-align:center;gap:34px;padding:clamp(100px,14vw,200px) var(--g);background:radial-gradient(60% 50% at 50% 55%,#3A1505 0%,var(--ink) 70%)}
+.film h2{margin:0;font-size:clamp(40px,6vw,92px);line-height:.95}
+.phone{position:relative;width:min(78vw,330px);aspect-ratio:9/16;border-radius:34px;overflow:hidden;box-shadow:0 0 0 8px #1d1714,0 60px 120px -30px rgba(255,107,0,.35)}
+.phone video{width:100%;height:100%;object-fit:cover}
+.phone button{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .3s}
+.phone button:hover{transform:scale(1.08)}
+.phone.playing button{display:none}
+
+/* clients */
+.clients{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid rgba(243,238,231,.12);border-bottom:1px solid rgba(243,238,231,.12)}
+.client{display:grid;justify-items:center;align-content:center;gap:18px;height:clamp(220px,28vw,360px);position:relative;overflow:hidden;transition:background .5s}
+.client+.client{border-left:1px solid rgba(243,238,231,.12)}
+.client img{height:70px;width:auto;opacity:.85;transition:opacity .4s,transform .6s cubic-bezier(.2,.7,.1,1)}
+.client .lolas{height:46px}
+.client span{color:var(--muted);transition:color .4s}
+.client:hover{background:#1A1411}.client:hover img{opacity:1;transform:translateY(-4px)}.client:hover span{color:var(--hot)}
+.clients-t{grid-column:1/-1;text-align:center;padding:22px;color:var(--muted);border-bottom:1px solid rgba(243,238,231,.12)}
+
+/* contact */
+.contact{position:relative;min-height:90svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.contact img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.contact div{position:relative;display:grid;justify-items:center;gap:36px;padding:var(--g)}
+.contact h2{margin:0;font-size:clamp(52px,9vw,160px);line-height:.88}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px var(--g);color:var(--muted)}
+
+.r{opacity:0;transform:translateY(40px);transition:opacity 1.2s cubic-bezier(.2,.7,.1,1),transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.r.on{opacity:1;transform:none}
+@media(max-width:820px){
+  .chapters{grid-template-columns:1fr}.sticky{height:56svh;position:relative}
+  .chap{min-height:auto;padding:70px var(--g)}
+  .clients{grid-template-columns:1fr}.client+.client{border-left:0;border-top:1px solid rgba(243,238,231,.12)}
+  .hero-c .pill{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <a href="#" class="brand"><img src="../assets/logo.png" alt="">Lumia</a>
+  <a href="#" class="pill" data-contact>Book an intro call</a>
+</header>
+
+<section class="hero">
+  <img src="../assets/photos/training.jpg" alt="Team training session around a table">
+  <div class="hero-c">
+    <h1 class="serif">AI, in<br><i>practice.</i></h1>
+    <a href="#" class="pill ghost" data-contact>Book an intro call →</a>
+  </div>
+  <span class="scroll" aria-hidden="true"></span>
+</section>
+
+<section class="statement">
+  <p class="serif r">We help companies put AI to work. <span>Clear plan, trained team, real automations.</span></p>
+</section>
+
+<section class="chapters" id="method">
+  <div class="sticky">
+    <img class="on" data-i="0" src="../assets/photos/training.jpg" alt="">
+    <img data-i="1" src="../assets/photos/hands.jpg" alt="">
+    <img data-i="2" src="../assets/photos/hands.jpg" alt="" style="object-position:20% 50%">
+    <img data-i="3" src="../assets/photos/utrecht.jpg" alt="">
+  </div>
+  <div>
+    <article class="chap" data-i="0"><p class="cap n">01</p><h3 class="serif">Brief</h3><p>Where AI pays off in your company.</p></article>
+    <article class="chap" data-i="1"><p class="cap n">02</p><h3 class="serif">Train</h3><p>Hands-on, with your team’s real work.</p></article>
+    <article class="chap" data-i="2"><p class="cap n">03</p><h3 class="serif">Build</h3><p>Assistants connected to your systems.</p></article>
+    <article class="chap" data-i="3"><p class="cap n">04</p><h3 class="serif">Support</h3><p>Close by, in Utrecht.</p></article>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <p class="cap r" style="color:#9B918A">46 seconds</p>
+  <h2 class="serif r">See how it works.</h2>
+  <div class="phone r" id="phone">
+    <video id="v" src="../assets/lumia-explainer.mp4" poster="../assets/explainer-poster.jpg" playsinline preload="metadata"></video>
+    <button id="play" aria-label="Play film"><svg width="24" height="24" viewBox="0 0 14 14"><path d="M3.5 1.5v11l9-5.5z" fill="currentColor"/></svg></button>
+  </div>
+</section>
+
+<section class="clients">
+  <p class="cap clients-t">Trusted by</p>
+  <a class="client" href="https://dadazapaterias.com" target="_blank" rel="noopener"><img src="../assets/logos/dada-white.png" alt="Dadá Zapaterías"><span class="cap">dadazapaterias.com ↗</span></a>
+  <a class="client" href="https://dadazapaterias.com/1286-lolas" target="_blank" rel="noopener"><img class="lolas" src="../assets/logos/lolas-white.png" alt="LOLAS"><span class="cap">Visit LOLAS ↗</span></a>
+</section>
+
+<section class="contact">
+  <img src="../assets/photos/utrecht.jpg" alt="">
+  <div><h2 class="serif r">Let’s talk.</h2><a href="#" class="pill r" data-contact>Book an intro call →</a></div>
+</section>
+
+<footer class="cap"><span>Lumia VOF · Utrecht, NL</span><span>© 2026</span></footer>
+
+<script src="../assets/contact.js"></script>
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>innerHeight*.8),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+const imgs=[...document.querySelectorAll('.sticky img')];
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=e.target.dataset.i;imgs.forEach(im=>im.classList.toggle('on',im.dataset.i===i))}}),{threshold:.55});
+document.querySelectorAll('.chap').forEach(c=>co.observe(c));
+const v=document.getElementById('v'),p=document.getElementById('phone');
+document.getElementById('play').onclick=()=>{v.controls=true;v.play();p.classList.add('playing')};
+</script>
+</body>
+</html>

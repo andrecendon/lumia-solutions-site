@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumia · AI, 360°</title>
+<meta name="description" content="Lumia helps companies put AI to work: briefing, training, implementation and support. Utrecht.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBF6EF;--ink:#1E1511;--hot:#FF5A00;--dark:#5A0E00;--muted:#8A7B72;--line:rgba(30,21,17,.14);--g:clamp(16px,2vw,28px);
+  --sans:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --lc-bg:#FBF6EF;--lc-r:0;--lc-font:"Inter Tight",sans-serif;--lc-hw:600;--lc-accent:#FF5A00}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
+.mono{font:400 12px/1.4 var(--mono);letter-spacing:.02em;text-transform:uppercase}
+.wrap{border-inline:1px solid var(--line);margin:0 var(--g);min-height:100vh}
+.row{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--line)}
+.cell{padding:var(--g);border-right:1px solid var(--line)}
+.cell:last-child{border-right:0}
+
+header.row{position:sticky;top:0;z-index:20;background:rgba(251,246,239,.9);backdrop-filter:blur(10px);align-items:stretch}
+header .cell{display:flex;align-items:center;padding-block:14px}
+.brand{grid-column:span 3;gap:10px;font:700 19px var(--sans);letter-spacing:-.03em}
+.brand img{width:24px;height:24px}
+.nav{grid-column:span 6;gap:28px}
+.nav a:hover{color:var(--hot)}
+.cta-cell{grid-column:span 3;padding:0!important}
+.cta{display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;padding:14px var(--g);background:var(--ink);color:var(--paper);font-weight:600;transition:background .3s}
+.cta:hover{background:var(--hot)}
+
+/* hero */
+.hero .cell{min-height:calc(100svh - 54px)}
+.hero-l{grid-column:span 7;display:flex;flex-direction:column;justify-content:space-between}
+.hero-l h1{margin:0;font-weight:600;font-size:clamp(64px,10.5vw,190px);line-height:.84;letter-spacing:-.065em}
+.hero-l h1 span{color:var(--hot)}
+.hero-l .sub{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hero-l .sub p{margin:0;font-size:clamp(18px,1.6vw,22px);max-width:24ch;line-height:1.3}
+.hero-r{grid-column:span 5;display:grid;place-items:center;position:relative;background:var(--ink);color:var(--paper);overflow:hidden}
+.hero-r .tl,.hero-r .br{position:absolute;color:#8A7B72}.hero-r .tl{top:var(--g);left:var(--g)}.hero-r .br{bottom:var(--g);right:var(--g);text-align:right}
+
+/* dial */
+.dial{width:min(88%,460px);aspect-ratio:1;overflow:visible}
+.dial .t{stroke:rgba(251,246,239,.28);stroke-width:1}
+.dial .t.M{stroke:var(--paper);stroke-width:1.5}
+.dial .ring{fill:none;stroke:rgba(251,246,239,.16)}
+.dial .arc{fill:none;stroke:var(--hot);stroke-width:3;stroke-linecap:butt;transition:stroke-dashoffset 1s cubic-bezier(.7,0,.2,1)}
+.dial .hand{transform-origin:200px 200px;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.dial text{font:500 11px var(--mono);fill:var(--paper);letter-spacing:.06em}
+.dial .lab{cursor:pointer}
+.dial .lab.on text{fill:var(--hot)}
+.dial .big{font:600 64px var(--sans);letter-spacing:-.05em;fill:var(--paper);text-anchor:middle}
+.dial .small{font:400 11px var(--mono);fill:#8A7B72;text-anchor:middle}
+
+/* steps */
+.label{grid-column:span 12;display:flex;justify-content:space-between;padding-block:12px!important;color:var(--muted)}
+.steps .cell{grid-column:span 3;min-height:clamp(280px,32vw,420px);display:flex;flex-direction:column;justify-content:space-between;transition:background .4s,color .4s;position:relative}
+.steps .cell:hover{background:var(--hot);color:#fff}
+.steps .num{font:600 clamp(80px,9vw,150px)/.8 var(--sans);letter-spacing:-.07em}
+.steps h3{margin:0 0 6px;font-size:clamp(26px,2.4vw,36px);font-weight:600;letter-spacing:-.03em}
+.steps p{margin:0;max-width:22ch;opacity:.75}
+.steps .cell:hover p{opacity:1}
+
+/* film */
+.film .cell:first-child{grid-column:span 5;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.film h2{margin:0;font-weight:600;font-size:clamp(44px,5.5vw,96px);line-height:.9;letter-spacing:-.055em}
+.film .vid{grid-column:span 7;display:grid;place-items:center;padding-block:clamp(40px,6vw,90px);background:repeating-linear-gradient(90deg,transparent 0 calc(100%/7 - 1px),var(--line) calc(100%/7 - 1px) calc(100%/7))}
+.frame{position:relative;width:min(100%,330px);aspect-ratio:9/16;background:var(--ink);outline:1px solid var(--ink);outline-offset:10px}
+.frame video{width:100%;height:100%;object-fit:cover}
+.frame button{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:16px 18px;border:0;background:var(--hot);color:#fff;font:500 12px var(--mono);text-transform:uppercase;cursor:pointer}
+.frame.playing button{display:none}
+
+/* clients */
+.clients .cell{grid-column:span 6;display:grid;justify-items:center;align-content:center;gap:16px;min-height:clamp(200px,22vw,300px);position:relative;transition:background .4s}
+.clients .cell:hover{background:#fff}
+.clients img{height:64px;width:auto}
+.clients .lolas{height:42px}
+.clients .go{position:absolute;top:var(--g);right:var(--g);transition:transform .4s,color .4s}
+.clients .cell:hover .go{transform:translate(3px,-3px);color:var(--hot)}
+
+/* contact */
+.contact{background:var(--hot);color:#fff}
+.contact .cell{grid-column:span 12;display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;min-height:70svh}
+.contact h2{margin:0;font-weight:600;font-size:clamp(64px,12vw,220px);line-height:.82;letter-spacing:-.07em}
+.contact a{display:inline-flex;gap:18px;align-items:center;padding:20px 28px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;transition:background .3s,color .3s}
+.contact a:hover{background:#fff;color:var(--ink)}
+footer.row .cell{grid-column:span 6;color:var(--muted)}
+footer.row .cell:last-child{text-align:right}
+
+@media(max-width:900px){
+  .nav{display:none!important}.brand{grid-column:span 6}.cta-cell{grid-column:span 6}
+  .hero-l,.hero-r,.film .cell:first-child,.film .vid,.clients .cell{grid-column:span 12;border-right:0}
+  .hero .cell{min-height:auto}.hero-l{gap:60px;padding-block:60px}.hero-r{padding-block:60px}
+  .steps .cell{grid-column:span 6;border-bottom:1px solid var(--line)}
+  .contact .cell{grid-template-columns:1fr;min-height:auto;padding-block:80px}
+}
+@media(max-width:520px){.steps .cell{grid-column:span 12;border-right:0;min-height:220px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="row">
+  <a href="#" class="cell brand"><img src="../assets/logo.png" alt="">Lumia</a>
+  <nav class="cell nav mono"><a href="#method">Method</a><a href="#film">Film</a><a href="#clients">Clients</a></nav>
+  <div class="cell cta-cell"><a href="#" class="cta" data-contact>Book an intro call <span>→</span></a></div>
+</header>
+
+<section class="row hero">
+  <div class="cell hero-l">
+    <p class="mono" style="color:var(--muted)">Lumia Solutions / AI implementation / Utrecht NL</p>
+    <h1>AI,<br>360<span>°</span></h1>
+    <div class="sub"><p>Strategy, people, systems and trust. One partner for all four.</p><span class="mono">↓ Scroll</span></div>
+  </div>
+  <div class="cell hero-r">
+    <span class="mono tl">Fig. 01 — The 360° view</span>
+    <svg class="dial" viewBox="-60 -10 520 420" id="dial" role="img" aria-label="Strategy, people, systems and trust around your company">
+      <g id="ticks"></g>
+      <circle class="ring" cx="200" cy="200" r="120"/>
+      <circle class="arc" id="arc" cx="200" cy="200" r="150" transform="rotate(-90 200 200)" pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="0"/>
+      <g class="hand" id="hand"><line x1="200" y1="80" x2="200" y2="58" stroke="#FF5A00" stroke-width="1.5"/><circle cx="200" cy="58" r="4" fill="#FF5A00"/></g>
+      
+      <text class="big" x="200" y="222" id="dialNum">01</text>
+      <text class="small" x="200" y="246" id="dialName">STRATEGY</text>
+      <g class="lab" data-k="0"><text x="200" y="12" text-anchor="middle">STRATEGY</text></g>
+      <g class="lab" data-k="1"><text x="392" y="204">PEOPLE</text></g>
+      <g class="lab" data-k="2"><text x="200" y="400" text-anchor="middle">SYSTEMS</text></g>
+      <g class="lab" data-k="3"><text x="8" y="204" text-anchor="end">TRUST</text></g>
+    </svg>
+    <span class="mono br">Your company<br>at the centre</span>
+  </div>
+</section>
+
+<div class="row" id="method"><div class="cell label mono"><span>02 — Method</span><span>Brief → Train → Build → Support</span></div></div>
+<section class="row steps">
+  <div class="cell"><span class="num">01</span><div><h3>Brief</h3><p>Where AI pays off, and where it’s a risk.</p></div></div>
+  <div class="cell"><span class="num">02</span><div><h3>Train</h3><p>Hands-on, with your team’s real work.</p></div></div>
+  <div class="cell"><span class="num">03</span><div><h3>Build</h3><p>Assistants connected to your systems.</p></div></div>
+  <div class="cell"><span class="num">04</span><div><h3>Support</h3><p>We keep it running and growing.</p></div></div>
+</section>
+
+<div class="row" id="film"><div class="cell label mono"><span>03 — Film</span><span>00:46</span></div></div>
+<section class="row film">
+  <div class="cell"><h2>The method in 46 seconds.</h2><a href="#" class="mono" style="color:var(--hot)" data-contact>Book an intro call →</a></div>
+  <div class="cell vid">
+    <div class="frame" id="frame">
+      <video id="v" src="../assets/lumia-explainer.mp4" poster="../assets/explainer-poster.jpg" playsinline preload="metadata"></video>
+      <button id="play"><span>Play</span><span>▶</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="row" id="clients"><div class="cell label mono"><span>04 — Clients</span><span>Retail · Footwear</span></div></div>
+<section class="row clients">
+  <a class="cell" href="https://dadazapaterias.com" target="_blank" rel="noopener"><span class="go mono">↗</span><img src="../assets/logos/dada.png" alt="Dadá Zapaterías"><span class="mono" style="color:var(--muted)">dadazapaterias.com</span></a>
+  <a class="cell" href="https://dadazapaterias.com/1286-lolas" target="_blank" rel="noopener"><span class="go mono">↗</span><img class="lolas" src="../assets/logos/lolas.png" alt="LOLAS"><span class="mono" style="color:var(--muted)">LOLAS</span></a>
+</section>
+
+<section class="row contact">
+  <div class="cell"><h2>Let’s<br>talk.</h2><a href="#" data-contact>Book an intro call <span>→</span></a></div>
+</section>
+
+<footer class="row"><div class="cell mono">Lumia VOF · Utrecht, NL</div><div class="cell mono">© 2026</div></footer>
+</div>
+
+<script src="../assets/contact.js"></script>
+<script>
+const NS='http://www.w3.org/2000/svg',ticks=document.getElementById('ticks');
+for(let i=0;i<120;i++){const a=i/120*Math.PI*2,M=i%30===0,m=i%5===0,r1=176,r2=M?160:m?168:172;
+  const l=document.createElementNS(NS,'line');l.setAttribute('class','t'+(M?' M':''));
+  l.setAttribute('x1',200+Math.sin(a)*r1);l.setAttribute('y1',200-Math.cos(a)*r1);l.setAttribute('x2',200+Math.sin(a)*r2);l.setAttribute('y2',200-Math.cos(a)*r2);ticks.appendChild(l)}
+const names=['STRATEGY','PEOPLE','SYSTEMS','TRUST'],labs=[...document.querySelectorAll('.lab')];
+const hand=document.getElementById('hand'),arc=document.getElementById('arc');
+let k=0,turns=0,timer;
+function set(i){if(i<k)turns++;k=i;const deg=turns*360+i*90;
+  hand.style.transform=`rotate(${deg}deg)`;arc.style.strokeDashoffset=-i*25;
+  document.getElementById('dialNum').textContent='0'+(i+1);document.getElementById('dialName').textContent=names[i];
+  labs.forEach((l,j)=>l.classList.toggle('on',j===i))}
+function auto(){clearInterval(timer);timer=setInterval(()=>set((k+1)%4),2600)}
+labs.forEach((l,j)=>{l.addEventListener('mouseenter',()=>{clearInterval(timer);set(j)});l.addEventListener('mouseleave',auto)});
+set(0);auto();
+const v=document.getElementById('v'),f=document.getElementById('frame');
+document.getElementById('play').onclick=()=>{v.controls=true;v.play();f.classList.add('playing')};
+</script>
+</body>
+</html>
