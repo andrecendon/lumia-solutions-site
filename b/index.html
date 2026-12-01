@@ -89,6 +89,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   .hero-c .pill{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none}}
+.team{display:grid;grid-template-columns:1.1fr .9fr;align-items:stretch;border-top:1px solid rgba(243,238,231,.12)}
+.team img{width:100%;height:100%;min-height:520px;object-fit:cover}
+.team-c{display:grid;align-content:center;gap:28px;padding:clamp(48px,7vw,120px)}
+.team h2{margin:0;font-size:clamp(44px,5.5vw,92px);line-height:.92}
+.person{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid rgba(243,238,231,.14);font-size:20px}
+.person span{color:var(--muted);transition:color .3s}.person:hover span{color:var(--hot)}
+@media(max-width:820px){.team{grid-template-columns:1fr}.team img{min-height:0;aspect-ratio:3/4}}
 </style>
 </head>
 <body>
@@ -138,6 +145,19 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   <p class="cap clients-t">Trusted by</p>
   <a class="client" href="https://dadazapaterias.com" target="_blank" rel="noopener"><img src="../assets/logos/dada-white.png" alt="Dadá Zapaterías"><span class="cap">dadazapaterias.com ↗</span></a>
   <a class="client" href="https://dadazapaterias.com/1286-lolas" target="_blank" rel="noopener"><img class="lolas" src="../assets/logos/lolas-white.png" alt="LOLAS"><span class="cap">Visit LOLAS ↗</span></a>
+</section>
+
+<section class="team" id="team">
+  <img src="../assets/photos/founders-kvk.jpg" alt="André Cendón and Antoni Elkenbracht at the KVK, the day Lumia was registered">
+  <div class="team-c">
+    <p class="cap" style="color:#9B918A">The founders</p>
+    <h2 class="serif r">Two of us.<br><i style="color:#FFB07A">In your office.</i></h2>
+    <div>
+      <a class="person" href="https://www.linkedin.com/in/andr%C3%A9-cend%C3%B3n-rodr%C3%ADguez-0411b4341" target="_blank" rel="noopener">André Cendón <span class="cap">LinkedIn ↗</span></a>
+      <a class="person" href="https://www.linkedin.com/in/antoni-elkenbracht-02b533257" target="_blank" rel="noopener">Antoni Elkenbracht <span class="cap">LinkedIn ↗</span></a>
+    </div>
+    <p class="cap" style="color:#9B918A">MSc Artificial Intelligence · Utrecht University</p>
+  </div>
 </section>
 
 <section class="contact">

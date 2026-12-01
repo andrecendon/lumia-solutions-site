@@ -97,13 +97,23 @@ footer.row .cell:last-child{text-align:right}
   .contact .cell{grid-template-columns:1fr;min-height:auto;padding-block:80px}
 }
 @media(max-width:520px){.steps .cell{grid-column:span 12;border-right:0;min-height:220px}}
+.team .cell{grid-column:span 6}
+.team .ph{padding:0;position:relative}
+.team .ph img{width:100%;height:100%;max-height:760px;object-fit:cover}
+.team .ph span{position:absolute;left:var(--g);bottom:var(--g);background:var(--paper);padding:6px 10px}
+.team .info{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.team h2{margin:0;font-weight:600;font-size:clamp(44px,5.5vw,96px);line-height:.9;letter-spacing:-.055em}
+.team h2 span{color:var(--hot)}
+.person{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-top:1px solid var(--line);font-size:22px;font-weight:600;letter-spacing:-.02em;transition:color .3s}
+.person:hover{color:var(--hot)}
+@media(max-width:900px){.team .cell{grid-column:span 12;border-right:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="row">
   <a href="#" class="cell brand"><img src="../assets/logo.png" alt="">Lumia</a>
-  <nav class="cell nav mono"><a href="#method">Method</a><a href="#film">Film</a><a href="#clients">Clients</a></nav>
+  <nav class="cell nav mono"><a href="#method">Method</a><a href="#film">Film</a><a href="#clients">Clients</a><a href="#team">Team</a></nav>
   <div class="cell cta-cell"><a href="#" class="cta" data-contact>Book an intro call <span>→</span></a></div>
 </header>
 
@@ -155,6 +165,18 @@ footer.row .cell:last-child{text-align:right}
 <section class="row clients">
   <a class="cell" href="https://dadazapaterias.com" target="_blank" rel="noopener"><span class="go mono">↗</span><img src="../assets/logos/dada.png" alt="Dadá Zapaterías"><span class="mono" style="color:var(--muted)">dadazapaterias.com</span></a>
   <a class="cell" href="https://dadazapaterias.com/1286-lolas" target="_blank" rel="noopener"><span class="go mono">↗</span><img class="lolas" src="../assets/logos/lolas.png" alt="LOLAS"><span class="mono" style="color:var(--muted)">LOLAS</span></a>
+</section>
+
+<div class="row" id="team"><div class="cell label mono"><span>05 — Founders</span><span>MSc AI · Utrecht University</span></div></div>
+<section class="row team">
+  <div class="cell ph"><img src="../assets/photos/founders-kvk.jpg" alt="André Cendón and Antoni Elkenbracht at the KVK, the day Lumia was registered"><span class="mono">Fig. 02 — KVK, day one</span></div>
+  <div class="cell info">
+    <h2>Two of us.<br><span>In your office.</span></h2>
+    <div>
+      <a class="person" href="https://www.linkedin.com/in/andr%C3%A9-cend%C3%B3n-rodr%C3%ADguez-0411b4341" target="_blank" rel="noopener">André Cendón <span class="mono">in ↗</span></a>
+      <a class="person" href="https://www.linkedin.com/in/antoni-elkenbracht-02b533257" target="_blank" rel="noopener">Antoni Elkenbracht <span class="mono">in ↗</span></a>
+    </div>
+  </div>
 </section>
 
 <section class="row contact">
